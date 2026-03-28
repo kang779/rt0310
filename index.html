@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Informasi RT 03 / RW 10 – Sindangasih</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hijau-tua:   #1a5c2e;
+    --hijau-utama: #2d8a4e;
+    --hijau-muda:  #4caf70;
+    --hijau-terang:#a8e6bc;
+    --hijau-pucat: #e6f7eb;
+    --kuning-padi: #f5c518;
+    --coklat-tanah:#8b6914;
+    --putih:       #fefffe;
+    --abu:         #e8f0e9;
+    --teks:        #1b3325;
+    --teks-muda:   #4a7a5a;
+    --shadow:      0 4px 20px rgba(26,92,46,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:var(--hijau-pucat);color:var(--teks);min-height:100vh}
+
+  /* ── HEADER ── */
+  .header{
+    background:linear-gradient(135deg,var(--hijau-tua) 0%,var(--hijau-utama) 60%,var(--hijau-muda) 100%);
+    padding:0;position:sticky;top:0;z-index:100;
+    box-shadow:0 3px 18px rgba(0,0,0,.25);
+  }
+  .header-top{
+    display:flex;align-items:center;gap:16px;padding:14px 24px 10px;
+  }
+  .logo-bulat{
+    width:58px;height:58px;border-radius:50%;
+    background:var(--putih);display:flex;align-items:center;justify-content:center;
+    font-size:26px;box-shadow:0 2px 10px rgba(0,0,0,.2);flex-shrink:0;
+    border:3px solid var(--kuning-padi);
+  }
+  .header-title h1{
+    font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--putih);line-height:1.2;
+  }
+  .header-title p{font-size:.78rem;color:var(--hijau-terang);line-height:1.4}
+  .badge-online{
+    margin-left:auto;background:var(--kuning-padi);color:var(--coklat-tanah);
+    font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;
+    animation:pulse 2s infinite;white-space:nowrap;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.75}}
+
+  /* User Info Badge */
+  .user-badge{
+    display:flex;align-items:center;gap:8px;margin-left:auto;
+    background:rgba(255,255,255,.15);padding:6px 12px;border-radius:20px;
+    font-size:.75rem;color:var(--putih);font-weight:600;
+    cursor:pointer;transition:.2s;
+  }
+  .user-badge:hover{background:rgba(255,255,255,.25)}
+  .user-av{
+    width:28px;height:28px;border-radius:50%;background:var(--kuning-padi);
+    color:var(--coklat-tanah);display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.85rem;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs{
+    display:flex;overflow-x:auto;scrollbar-width:none;
+    border-top:1px solid rgba(255,255,255,.15);
+  }
+  .nav-tabs::-webkit-scrollbar{display:none}
+  .tab-btn{
+    flex:0 0 auto;padding:10px 18px;color:rgba(255,255,255,.75);
+    font-size:.82rem;font-weight:600;border:none;background:none;cursor:pointer;
+    transition:.25s;white-space:nowrap;border-bottom:3px solid transparent;
+  }
+  .tab-btn.active{color:var(--kuning-padi);border-bottom:3px solid var(--kuning-padi)}
+  .tab-btn:hover{color:#fff}
+
+  /* ── MAIN ── */
+  .main{padding:20px 16px 80px;max-width:960px;margin:0 auto}
+
+  /* ── SECTION ── */
+  .section{display:none;animation:fadeIn .35s ease}
+  .section.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* ── HERO STATS ── */
+  .stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+  @media(min-width:600px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+  .stat-card{
+    background:var(--putih);border-radius:16px;padding:16px;text-align:center;
+    box-shadow:var(--shadow);border-top:4px solid var(--hijau-utama);
+    transition:transform .2s;
+  }
+  .stat-card:hover{transform:translateY(-4px)}
+  .stat-card .icon{font-size:1.8rem;margin-bottom:6px}
+  .stat-card .nilai{font-size:1.6rem;font-weight:700;color:var(--hijau-tua)}
+  .stat-card .label{font-size:.75rem;color:var(--teks-muda);font-weight:600}
+
+  /* ── SECTION TITLE ── */
+  .section-title{
+    font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--hijau-tua);
+    margin-bottom:14px;display:flex;align-items:center;gap:8px;
+  }
+  .section-title::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--hijau-muda),transparent);border-radius:2px}
+
+  /* ── CARD ── */
+  .card{
+    background:var(--putih);border-radius:16px;padding:18px;margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+
+  /* ── TABLE ── */
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.83rem}
+  th{background:var(--hijau-tua);color:#fff;padding:10px 12px;text-align:left;font-weight:600}
+  th:first-child{border-radius:8px 0 0 0}th:last-child{border-radius:0 8px 0 0}
+  td{padding:9px 12px;border-bottom:1px solid var(--abu)}
+  tr:last-child td{border:none}
+  tr:hover td{background:var(--hijau-pucat)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700}
+  .badge.aktif{background:#d4edda;color:#155724}
+  .badge.lunas{background:#d4edda;color:#155724}
+  .badge.belum{background:#fff3cd;color:#856404}
+  .badge.masuk{background:#d4edda;color:#155724}
+  .badge.keluar{background:#f8d7da;color:#721c24}
+
+  /* ── FORM ── */
+  .form-grid{display:grid;gap:12px}
+  @media(min-width:500px){.form-grid{grid-template-columns:1fr 1fr}}
+  .form-group{display:flex;flex-direction:column;gap:4px}
+  .form-group label{font-size:.8rem;font-weight:700;color:var(--hijau-tua)}
+  .form-group input,.form-group select,.form-group textarea{
+    border:1.5px solid var(--hijau-terang);border-radius:8px;padding:9px 12px;
+    font-family:'Nunito',sans-serif;font-size:.87rem;color:var(--teks);
+    background:var(--putih);transition:.2s;
+  }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    outline:none;border-color:var(--hijau-utama);box-shadow:0 0 0 3px rgba(45,138,78,.15);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;padding:10px 20px;
+    border-radius:10px;font-family:'Nunito',sans-serif;font-weight:700;
+    font-size:.88rem;cursor:pointer;border:none;transition:.2s;
+  }
+  .btn-primary{background:var(--hijau-utama);color:#fff}
+  .btn-primary:hover{background:var(--hijau-tua)}
+  .btn-danger{background:#e74c3c;color:#fff}
+  .btn-danger:hover{background:#c0392b}
+  .btn-sm{padding:5px 12px;font-size:.78rem}
+
+  /* ── KAS CHART ── */
+  .kas-chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin:16px 0}
+  .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bar{width:100%;border-radius:6px 6px 0 0;transition:.6s;min-height:4px}
+  .bar.masuk-bar{background:var(--hijau-utama)}
+  .bar.keluar-bar{background:#e57373}
+  .bar-label{font-size:.68rem;color:var(--teks-muda);font-weight:600;text-align:center}
+
+  /* ── SUMMARY ROW ── */
+  .summary-row{
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;
+  }
+  .sum-box{
+    flex:1;min-width:130px;background:var(--putih);border-radius:12px;
+    padding:12px 16px;box-shadow:var(--shadow);border-left:5px solid var(--hijau-utama);
+  }
+  .sum-box.merah{border-left-color:#e57373}
+  .sum-box .sk{font-size:.75rem;color:var(--teks-muda);font-weight:600}
+  .sum-box .sv{font-size:1.1rem;font-weight:700;color:var(--hijau-tua)}
+  .sum-box.merah .sv{color:#c0392b}
+
+  /* ── TABUNGAN PROGRESS ── */
+  .prog-wrap{margin:6px 0 2px}
+  .prog-bg{background:var(--abu);border-radius:20px;height:10px;overflow:hidden}
+  .prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--hijau-muda),var(--hijau-tua));transition:.8s}
+
+  /* ── FOOTER NAV MOBILE ── */
+  .bot-nav{
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--hijau-tua);display:flex;
+    box-shadow:0 -2px 14px rgba(0,0,0,.2);z-index:99;
+  }
+  .bot-btn{
+    flex:1;padding:10px 4px 8px;border:none;background:none;
+    color:rgba(255,255,255,.65);font-size:.58rem;font-weight:700;
+    cursor:pointer;display:flex;flex-direction:column;align-items:center;
+    gap:2px;transition:.2s;font-family:'Nunito',sans-serif;text-transform:uppercase;
+    letter-spacing:.3px;
+  }
+  .bot-btn .icon{font-size:1.3rem}
+  .bot-btn.active{color:var(--kuning-padi)}
+  .bot-btn:hover{background:rgba(255,255,255,.08)}
+
+  /* ── DONATUR GRID ── */
+  .don-grid{display:grid;gap:12px}
+  .don-card{
+    background:var(--putih);border-radius:12px;padding:14px 16px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+  }
+  .don-ava{
+    width:48px;height:48px;border-radius:50%;background:var(--hijau-pucat);
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+    flex-shrink:0;border:2px solid var(--hijau-muda);
+  }
+  .don-name{font-weight:700;color:var(--hijau-tua);font-size:.9rem}
+  .don-nom{color:var(--teks-muda);font-size:.8rem;margin-top:2px}
+  .don-date{font-size:.7rem;color:var(--teks-muda);margin-top:4px}
+
+  /* ── EMPTY STATE ── */
+  .empty{
+    text-align:center;padding:40px 20px;color:var(--teks-muda);
+    font-style:italic;font-size:.88rem;
+  }
+
+  /* ── NOTIF ── */
+  .notif{
+    position:fixed;top:80px;left:50%;transform:translateX(-50%) scale(.8);
+    background:var(--hijau-tua);color:#fff;padding:12px 20px;border-radius:12px;
+    box-shadow:0 4px 24px rgba(0,0,0,.3);font-weight:700;font-size:.88rem;
+    z-index:999;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;
+  }
+  .notif.show{opacity:1;transform:translateX(-50%) scale(1)}
+
+  /* ── LOGIN MODAL ── */
+  .login-modal{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);
+    z-index:999;align-items:center;justify-content:center;padding:20px;
+    animation:fadeIn .3s ease;
+  }
+  .login-modal.show{display:flex}
+  .login-box{
+    background:var(--putih);border-radius:20px;padding:32px 28px;
+    max-width:400px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.3);
+    animation:slideUp .3s ease;
+  }
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .login-logo{
+    width:80px;height:80px;border-radius:50%;background:var(--hijau-utama);
+    display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+    margin:0 auto 20px;border:4px solid var(--kuning-padi);
+  }
+  .login-title{
+    font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--hijau-tua);
+    text-align:center;margin-bottom:6px;
+  }
+  .login-subtitle{
+    text-align:center;font-size:.85rem;color:var(--teks-muda);margin-bottom:24px;
+  }
+  .login-error{
+    background:#f8d7da;color:#721c24;padding:10px 14px;border-radius:8px;
+    font-size:.8rem;margin-bottom:14px;display:none;border-left:4px solid #c0392b;
+  }
+  .login-error.show{display:block;animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .pw-wrap{
+    position:relative;
+  }
+  .pw-toggle{
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    background:none;border:none;cursor:pointer;font-size:1.1rem;
+    color:var(--teks-muda);padding:4px;
+  }
+  .login-actions{
+    display:flex;gap:10px;margin-top:20px;
+  }
+  .login-actions .btn{flex:1}
+
+  /* Admin-only elements */
+  .admin-only{display:none}
+  body.admin-mode .admin-only{display:block}
+  body.admin-mode .admin-only-inline{display:inline-flex}
+
+  /* Info banner for public users */
+  .info-banner{
+    background:var(--hijau-pucat);border:2px solid var(--hijau-muda);
+    border-radius:12px;padding:14px 18px;margin-bottom:16px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .info-banner .icon{font-size:1.5rem}
+  .info-banner-text{font-size:.85rem;color:var(--hijau-tua)}
+  .info-banner strong{font-weight:700}
+
+  @media(max-width:600px){
+    .header-title h1{font-size:1.15rem}
+    .header-title p{font-size:.72rem}
+    .logo-bulat{width:50px;height:50px;font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Notifikasi Toast -->
+<div class="notif" id="notif"></div>
+
+<!-- Login Modal -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <div class="login-logo">🏘️</div>
+    <h2 class="login-title">Login Admin</h2>
+    <p class="login-subtitle">Masuk untuk mengelola data RT/RW</p>
+    
+    <div class="login-error" id="loginError">
+      ❌ Username atau password salah!
+    </div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="admin / ketua" autocomplete="username">
+    </div>
+    <div class="form-group" style="margin-top:12px">
+      <label>Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+        <button type="button" class="pw-toggle" onclick="togglePw()">👁️</button>
+      </div>
+    </div>
+
+    <div class="login-actions">
+      <button class="btn btn-danger" onclick="closeLoginModal()">Batal</button>
+      <button class="btn btn-primary" onclick="doLogin()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="mainHeader">
+  <div class="header-top">
+    <div class="logo-bulat">🏘️</div>
+    <div class="header-title">
+      <h1>RT 03 / RW 10</h1>
+      <p>Sindangasih, Kec. Pamanukan, Kab. Subang</p>
+    </div>
+    <div class="user-badge" onclick="toggleUserMenu()" id="userBadge">
+      <div class="user-av" id="userAv">👤</div>
+      <span id="userLabel">Warga</span>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="goTab('beranda')">🏠 Beranda</button>
+    <button class="tab-btn" onclick="goTab('warga')">👥 Warga</button>
+    <button class="tab-btn" onclick="goTab('kas')">💰 Kas</button>
+    <button class="tab-btn" onclick="goTab('tabungan')">🏦 Tabungan</button>
+    <button class="tab-btn" onclick="goTab('iuran')">📋 Iuran</button>
+    <button class="tab-btn" onclick="goTab('donatur')">🤲 Donatur</button>
+    <button class="tab-btn" onclick="goTab('admin')">🔐 Admin</button>
+  </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="mainContent">
+
+  <!-- ═══ BERANDA ═══ -->
+  <section class="section active" id="sec-beranda">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="icon">👥</div>
+        <div class="nilai" id="totWarga">0</div>
+        <div class="label">Total Warga</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">🏠</div>
+        <div class="nilai" id="totKK">0</div>
+        <div class="label">Kepala Keluarga</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">💰</div>
+        <div class="nilai" id="saldoKas">Rp 0</div>
+        <div class="label">Saldo Kas RT</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">📋</div>
+        <div class="nilai" id="totIuran">0</div>
+        <div class="label">Iuran Lunas</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">🌾 Selamat Datang</h2>
+    <div class="card">
+      <p style="line-height:1.7;color:var(--teks-muda)">
+        Sistem Informasi RT 03 / RW 10 Sindangasih ini dibuat untuk memudahkan transparansi dan komunikasi
+        antara pengurus dan warga. Anda dapat melihat data warga, kas RT, tabungan, iuran bulanan, 
+        dan daftar donatur.
+      </p>
+      <p style="margin-top:12px;line-height:1.7;color:var(--teks-muda)">
+        <strong>💡 Untuk Admin:</strong> Silakan login melalui menu <strong>🔐 Admin</strong> 
+        untuk mengelola dan menambah data.
+      </p>
+    </div>
+
+    <h2 class="section-title">📊 Ringkasan Kas (6 Bulan Terakhir)</h2>
+    <div class="card">
+      <div class="kas-chart" id="kasChart"></div>
+    </div>
+  </section>
+
+  <!-- ═══ DATA WARGA ═══ -->
+  <section class="section" id="sec-warga">
+    <h2 class="section-title">👥 Data Warga</h2>
+
+    <div class="info-banner admin-only" style="background:#fffbea;border-color:var(--kuning-padi)">
+      <div class="icon">⚙️</div>
+      <div class="info-banner-text">
+        <strong>Mode Admin Aktif</strong> - Anda dapat menambah dan mengedit data
+      </div>
+    </div>
+
+    <div class="card admin-only">
+      <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">➕ Tambah Warga Baru</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="w-nama" placeholder="Ahmad Maulana">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="w-status">
+            <option value="aktif">Aktif</option>
+            <option value="pindah">Pindah</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Alamat</label>
+          <input type="text" id="w-alamat" placeholder="Blok A No. 12">
+        </div>
+        <div class="form-group">
+          <label>No. Telepon</label>
+          <input type="tel" id="w-hp" placeholder="0812-xxxx-xxxx">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="tambahWarga()" style="margin-top:12px">💾 Simpan Data Warga</button>
+    </div>
+
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Alamat</th>
+              <th>Telepon</th>
+              <th>Status</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bodyWarga"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KAS RT ═══ -->
+  <section class="section" id="sec-kas">
+    <h2 class="section-title">💰 Kas RT</h2>
+
+    <div class="summary-row">
+      <div class="sum-box">
+        <div class="sk">Total Setoran</div>
+        <div class="sv" id="kasSetoran">Rp 0</div>
+      </div>
+      <div class="sum-box merah">
+        <div class="sk">Total Pengeluaran</div>
+        <div class="sv" id="kasKeluar2">Rp 0</div>
+      </div>
+      <div class="sum-box">
+        <div class="sk">Saldo Akhir</div>
+        <div class="sv" id="kasSaldo">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="card admin-only">
+      <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">➕ Catat Mutasi Kas</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" id="kas-tgl">
+        </div>
+        <div class="form-group">
+          <label>Jenis</label>
+          <select id="kas-jenis">
+            <option value="masuk">Masuk</option>
+            <option value="keluar">Keluar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <input type="text" id="kas-ket" placeholder="Iuran warga / Belanja">
+        </div>
+        <div class="form-group">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="kas-nom" placeholder="50000">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="tambahKas()" style="margin-top:12px">💾 Simpan Mutasi</button>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">📊 Grafik Kas (6 Bulan)</h3>
+      <div class="kas-chart" id="kasChart2"></div>
+    </div>
+
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Tanggal</th>
+              <th>Keterangan</th>
+              <th>Jenis</th>
+              <th>Nominal</th>
+              <th>Saldo</th>
+            </tr>
+          </thead>
+          <tbody id="bodyKas"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TABUNGAN WARGA ═══ -->
+  <section class="section" id="sec-tabungan">
+    <h2 class="section-title">🏦 Tabungan Warga</h2>
+
+    <div class="card admin-only">
+      <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">➕ Catat Setoran/Penarikan</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Warga</label>
+          <input type="text" id="tab-nama" placeholder="Nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>Jenis</label>
+          <select id="tab-jenis">
+            <option value="setor">Setor</option>
+            <option value="tarik">Tarik</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="tab-nom" placeholder="100000">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="tambahTabungan()" style="margin-top:12px">💾 Simpan Transaksi</button>
+    </div>
+
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Setoran</th>
+              <th>Penarikan</th>
+              <th>Saldo</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody id="bodyTabungan"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ IURAN BULANAN ═══ -->
+  <section class="section" id="sec-iuran">
+    <h2 class="section-title">📋 Iuran Bulanan</h2>
+
+    <div class="summary-row">
+      <div class="sum-box">
+        <div class="sk">Sudah Lunas</div>
+        <div class="sv" id="iurLunas">0</div>
+      </div>
+      <div class="sum-box merah">
+        <div class="sk">Belum Bayar</div>
+        <div class="sv" id="iurBelum">0</div>
+      </div>
+      <div class="sum-box">
+        <div class="sk">Total Terkumpul</div>
+        <div class="sv" id="iurNom">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="card admin-only">
+      <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">➕ Catat Iuran</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Warga</label>
+          <input type="text" id="iur-nama" placeholder="Nama lengkap">
+        </div>
+        <div class="form-group">
+          <label>Bulan</label>
+          <input type="month" id="iur-bulan">
+        </div>
+        <div class="form-group">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="iur-nom" value="30000">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="iur-status">
+            <option value="lunas">Lunas</option>
+            <option value="belum">Belum Bayar</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="tambahIuran()" style="margin-top:12px">💾 Simpan Iuran</button>
+    </div>
+
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Bulan</th>
+              <th>Nominal</th>
+              <th>Status</th>
+              <th class="admin-only">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bodyIuran"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DONATUR ═══ -->
+  <section class="section" id="sec-donatur">
+    <h2 class="section-title">🤲 Daftar Donatur</h2>
+
+    <div class="summary-row">
+      <div class="sum-box">
+        <div class="sk">Total Donasi</div>
+        <div class="sv" id="donTotal">Rp 0</div>
+      </div>
+    </div>
+
+    <div class="card admin-only">
+      <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">➕ Catat Donatur</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Donatur</label>
+          <input type="text" id="don-nama" placeholder="Nama lengkap / Hamba Allah">
+        </div>
+        <div class="form-group">
+          <label>Tanggal</label>
+          <input type="date" id="don-tgl">
+        </div>
+        <div class="form-group">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="don-nom" placeholder="100000">
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <input type="text" id="don-ket" placeholder="Untuk kegiatan X">
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="tambahDonatur()" style="margin-top:12px">💾 Simpan Donatur</button>
+    </div>
+
+    <div class="card">
+      <div class="don-grid" id="donaturGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══ ADMIN LOGIN ═══ -->
+  <section class="section" id="sec-admin">
+    <h2 class="section-title">🔐 Area Admin</h2>
+
+    <!-- Not logged in -->
+    <div class="card" id="adminLoginPrompt">
+      <div style="text-align:center;padding:20px">
+        <div style="font-size:4rem;margin-bottom:16px">🔒</div>
+        <h3 style="font-size:1.3rem;color:var(--hijau-tua);margin-bottom:8px">Login Admin</h3>
+        <p style="color:var(--teks-muda);margin-bottom:20px">
+          Masuk sebagai admin untuk mengelola data RT/RW
+        </p>
+        <button class="btn btn-primary" onclick="showLoginModal()">🔐 Login Sekarang</button>
+      </div>
+    </div>
+
+    <!-- Logged in -->
+    <div class="admin-only">
+      <div class="card" style="background:var(--hijau-pucat);border:2px solid var(--hijau-muda)">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="font-size:3rem">👨‍💼</div>
+          <div style="flex:1">
+            <h3 style="font-size:1.1rem;color:var(--hijau-tua);margin-bottom:4px">Selamat Datang, <span id="adminName">Admin</span>!</h3>
+            <p style="font-size:.85rem;color:var(--teks-muda)">Anda login sebagai <strong id="adminRole">Admin RT</strong></p>
+          </div>
+          <button class="btn btn-danger" onclick="doLogout()">Keluar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1rem;color:var(--hijau-tua);margin-bottom:12px">📊 Panel Admin</h3>
+        <p style="color:var(--teks-muda);margin-bottom:16px">
+          Gunakan menu navigasi di atas untuk mengelola data. Semua form input hanya terlihat dalam mode admin.
+        </p>
+        <div style="display:grid;gap:10px">
+          <button class="btn btn-primary" onclick="goTab('warga')">👥 Kelola Data Warga</button>
+          <button class="btn btn-primary" onclick="goTab('kas')">💰 Kelola Kas RT</button>
+          <button class="btn btn-primary" onclick="goTab('iuran')">📋 Kelola Iuran</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bot-nav" id="botNav">
+  <button class="bot-btn active" onclick="goTab('beranda')">
+    <span class="icon">🏠</span>
+    <span>Beranda</span>
+  </button>
+  <button class="bot-btn" onclick="goTab('warga')">
+    <span class="icon">👥</span>
+    <span>Warga</span>
+  </button>
+  <button class="bot-btn" onclick="goTab('kas')">
+    <span class="icon">💰</span>
+    <span>Kas</span>
+  </button>
+  <button class="bot-btn" onclick="goTab('iuran')">
+    <span class="icon">📋</span>
+    <span>Iuran</span>
+  </button>
+  <button class="bot-btn" onclick="goTab('admin')">
+    <span class="icon">🔐</span>
+    <span>Admin</span>
+  </button>
+</nav>
+
+<script>
+// ─────────── DATA ───────────
+let warga=JSON.parse(localStorage.getItem('rtWarga')||'[]');
+let kasData=JSON.parse(localStorage.getItem('rtKas')||'[]');
+let tabungan=JSON.parse(localStorage.getItem('rtTabungan')||'[]');
+let iuran=JSON.parse(localStorage.getItem('rtIuran')||'[]');
+let donatur=JSON.parse(localStorage.getItem('rtDonatur')||'[]');
+
+// Sample data jika kosong
+if(warga.length===0){
+  warga=[
+    {nama:'Ahmad Maulana',alamat:'Blok A No. 12',hp:'0812-3456-7890',status:'aktif'},
+    {nama:'Siti Nurhaliza',alamat:'Blok A No. 15',hp:'0813-9876-5432',status:'aktif'},
+    {nama:'Budi Santoso',alamat:'Blok B No. 8',hp:'0856-1234-5678',status:'aktif'},
+  ];
+}
+if(kasData.length===0){
+  kasData=[
+    {tgl:'2025-01-05',ket:'Iuran Warga Januari',jenis:'masuk',nom:450000},
+    {tgl:'2025-01-10',ket:'Belanja Kebersihan',jenis:'keluar',nom:150000},
+    {tgl:'2025-02-05',ket:'Iuran Warga Februari',jenis:'masuk',nom:480000},
+    {tgl:'2025-02-15',ket:'Perbaikan Jalan',jenis:'keluar',nom:200000},
+  ];
+}
+if(tabungan.length===0){
+  tabungan=[
+    {nama:'Ahmad Maulana',setor:500000,tarik:100000},
+    {nama:'Siti Nurhaliza',setor:750000,tarik:0},
+  ];
+}
+if(iuran.length===0){
+  iuran=[
+    {nama:'Ahmad Maulana',bulan:'2025-01',nom:30000,status:'lunas'},
+    {nama:'Siti Nurhaliza',bulan:'2025-01',nom:30000,status:'lunas'},
+    {nama:'Budi Santoso',bulan:'2025-01',nom:30000,status:'belum'},
+  ];
+}
+if(donatur.length===0){
+  donatur=[
+    {nama:'Hamba Allah',tgl:'2025-01-15',nom:500000,ket:'Untuk renovasi masjid'},
+    {nama:'PT. Maju Jaya',tgl:'2025-02-01',nom:1000000,ket:'CSR perusahaan'},
+  ];
+}
+
+// ─────────── LOGIN STATE ───────────
+const USERS={
+  'admin':'rt03sindangasih',
+  'ketua':'rw10ciakar'
+};
+const LABELS={
+  'admin':'👨‍💼 Admin RT',
+  'ketua':'👑 Ketua RW'
+};
+
+let currentUser=null;
+
+function showLoginModal(){
+  document.getElementById('loginModal').classList.add('show');
+  document.getElementById('loginUser').focus();
+}
+function closeLoginModal(){
+  document.getElementById('loginModal').classList.remove('show');
+  document.getElementById('loginError').classList.remove('show');
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
+}
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim().toLowerCase();
+  const p=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  
+  if(USERS[u]&&USERS[u]===p){
+    err.classList.remove('show');
+    currentUser=u;
+    sessionStorage.setItem('rtUser',u);
+    enableAdminMode(u);
+    closeLoginModal();
+    notif('✅ Login berhasil!');
+  }else{
+    err.classList.remove('show');
+    void err.offsetWidth;
+    err.classList.add('show');
+    document.getElementById('loginPass').value='';
+    document.getElementById('loginPass').focus();
+  }
+}
+function enableAdminMode(u){
+  document.body.classList.add('admin-mode');
+  document.getElementById('userAv').textContent=u[0].toUpperCase();
+  document.getElementById('userLabel').textContent=LABELS[u]||u;
+  document.getElementById('adminName').textContent=u.charAt(0).toUpperCase()+u.slice(1);
+  document.getElementById('adminRole').textContent=LABELS[u]||u;
+  document.getElementById('adminLoginPrompt').style.display='none';
+  render();
+}
+function doLogout(){
+  if(!confirm('Yakin ingin keluar dari mode admin?'))return;
+  currentUser=null;
+  sessionStorage.removeItem('rtUser');
+  document.body.classList.remove('admin-mode');
+  document.getElementById('userAv').textContent='👤';
+  document.getElementById('userLabel').textContent='Warga';
+  document.getElementById('adminLoginPrompt').style.display='block';
+  notif('👋 Berhasil logout!');
+  goTab('beranda');
+}
+function togglePw(){
+  const inp=document.getElementById('loginPass');
+  inp.type=inp.type==='password'?'text':'password';
+}
+function toggleUserMenu(){
+  if(currentUser){
+    if(confirm('Keluar dari mode admin?')){
+      doLogout();
+    }
+  }else{
+    showLoginModal();
+  }
+}
+
+// Check session
+const _sess=sessionStorage.getItem('rtUser');
+if(_sess&&USERS[_sess]){
+  currentUser=_sess;
+  enableAdminMode(_sess);
+}
+
+// ─────────── NAVIGATION ───────────
+function goTab(tab){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.bot-btn').forEach(b=>b.classList.remove('active'));
+  
+  document.getElementById('sec-'+tab).classList.add('active');
+  document.querySelectorAll(`[onclick*="goTab('${tab}')"]`).forEach(b=>b.classList.add('active'));
+  
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─────────── UTILITIES ───────────
+function save(key){localStorage.setItem('rt'+key.charAt(0).toUpperCase()+key.slice(1),JSON.stringify(eval(key)))}
+function notif(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2500);
+}
+function rp(n){return'Rp '+n.toLocaleString('id-ID')}
+function today(){return new Date().toISOString().split('T')[0]}
+
+// ─────────── RENDER ───────────
+function render(){
+  renderWarga();
+  renderKas();
+  renderTabungan();
+  renderIuran();
+  renderDonatur();
+  renderStats();
+}
+
+function renderStats(){
+  const aktif=warga.filter(w=>w.status==='aktif').length;
+  const sal=kasData.reduce((a,k)=>{k.sal=a+(k.jenis==='masuk'?k.nom:-k.nom);return k.sal},0);
+  const lunas=iuran.filter(i=>i.status==='lunas').length;
+  
+  document.getElementById('totWarga').textContent=aktif;
+  document.getElementById('totKK').textContent=aktif; // simplified
+  document.getElementById('saldoKas').textContent=rp(sal);
+  document.getElementById('totIuran').textContent=lunas;
+}
+
+function renderWarga(){
+  const rows=warga.map((w,i)=>{
+    const adminBtns=currentUser?`<button class="btn btn-danger btn-sm" onclick="hapusWarga(${i})">🗑</button>`:'';
+    return`<tr>
+      <td>${i+1}</td>
+      <td><strong>${w.nama}</strong></td>
+      <td>${w.alamat}</td>
+      <td>${w.hp}</td>
+      <td><span class="badge ${w.status}">${w.status==='aktif'?'✅ Aktif':'📦 Pindah'}</span></td>
+      ${currentUser?`<td class="admin-only">${adminBtns}</td>`:''}
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Belum ada data warga</td></tr>';
+  document.getElementById('bodyWarga').innerHTML=rows;
+}
+function tambahWarga(){
+  const nama=document.getElementById('w-nama').value.trim();
+  if(!nama){notif('⚠ Nama harus diisi!');return;}
+  warga.push({
+    nama,
+    alamat:document.getElementById('w-alamat').value,
+    hp:document.getElementById('w-hp').value,
+    status:document.getElementById('w-status').value
+  });
+  save('warga');render();
+  ['w-nama','w-alamat','w-hp'].forEach(id=>document.getElementById(id).value='');
+  notif('✅ Data warga disimpan!');
+}
+function hapusWarga(i){
+  if(confirm('Hapus data warga?')){
+    warga.splice(i,1);save('warga');render();notif('🗑 Dihapus');
+  }
+}
+
+function renderKas(){
+  kasData.reduce((a,k)=>{k.sal=a+(k.jenis==='masuk'?k.nom:-k.nom);return k.sal},0);
+  const sal=kasData.length?kasData[kasData.length-1].sal:0;
+  const totMasuk=kasData.filter(k=>k.jenis==='masuk').reduce((a,k)=>a+k.nom,0);
+  const totKeluar=kasData.filter(k=>k.jenis==='keluar').reduce((a,k)=>a+k.nom,0);
+  
+  document.getElementById('kasSaldo').textContent=rp(sal);
+  document.getElementById('kasSetoran').textContent=rp(totMasuk);
+  document.getElementById('kasKeluar2').textContent=rp(totKeluar);
+  
+  const rows=kasData.slice().reverse().map((k,i)=>
+    `<tr>
+      <td>${kasData.length-i}</td>
+      <td>${k.tgl}</td>
+      <td>${k.ket}</td>
+      <td><span class="badge ${k.jenis==='masuk'?'masuk':'keluar'}">${k.jenis==='masuk'?'Masuk':'Keluar'}</span></td>
+      <td style="color:${k.jenis==='masuk'?'var(--hijau-tua)':'#c0392b'}">${rp(k.nom)}</td>
+      <td><strong>${rp(k.sal)}</strong></td>
+    </tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada data</td></tr>';
+  
+  document.getElementById('bodyKas').innerHTML=rows;
+  renderKasChart();
+}
+function renderKasChart(){
+  const bulan=['Jan','Feb','Mar','Apr','Mei','Jun'];
+  const data=bulan.map((_,bi)=>{
+    const m=kasData.filter(k=>+k.tgl.split('-')[1]===(bi+1));
+    return{
+      masuk:m.filter(k=>k.jenis==='masuk').reduce((a,k)=>a+k.nom,0),
+      keluar:m.filter(k=>k.jenis==='keluar').reduce((a,k)=>a+k.nom,0)
+    };
+  });
+  const maxVal=Math.max(...data.flatMap(d=>[d.masuk,d.keluar]),1);
+  
+  const chartHTML=data.map((d,i)=>`
+    <div class="bar-wrap">
+      <div class="bar masuk-bar" style="height:${Math.max(d.masuk/maxVal*100,2)}%" title="${rp(d.masuk)}"></div>
+      <div class="bar keluar-bar" style="height:${Math.max(d.keluar/maxVal*100,2)}%" title="${rp(d.keluar)}"></div>
+      <div class="bar-label">${bulan[i]}</div>
+    </div>`).join('');
+  
+  document.getElementById('kasChart').innerHTML=chartHTML;
+  document.getElementById('kasChart2').innerHTML=chartHTML;
+}
+function tambahKas(){
+  const ket=document.getElementById('kas-ket').value.trim();
+  const nom=+document.getElementById('kas-nom').value;
+  if(!ket||!nom){notif('⚠ Isi semua field!');return;}
+  kasData.push({
+    tgl:document.getElementById('kas-tgl').value||today(),
+    ket,
+    jenis:document.getElementById('kas-jenis').value,
+    nom
+  });
+  save('kasData');render();
+  ['kas-ket','kas-nom'].forEach(id=>document.getElementById(id).value='');
+  notif('✅ Mutasi kas disimpan!');
+}
+
+function renderTabungan(){
+  const maxSaldo=Math.max(...tabungan.map(t=>t.setor-t.tarik),1);
+  const rows=tabungan.map((t,i)=>{
+    const sal=t.setor-t.tarik;
+    const pct=Math.round(sal/maxSaldo*100);
+    return`<tr>
+      <td>${i+1}</td>
+      <td><strong>${t.nama}</strong></td>
+      <td style="color:var(--hijau-tua)">${rp(t.setor)}</td>
+      <td style="color:#c0392b">${rp(t.tarik)}</td>
+      <td><strong>${rp(sal)}</strong></td>
+      <td style="min-width:100px">
+        <div class="prog-wrap">
+          <div class="prog-bg">
+            <div class="prog-fill" style="width:${pct}%"></div>
+          </div>
+          <div style="font-size:.68rem;color:var(--teks-muda);text-align:right">${pct}%</div>
+        </div>
+      </td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Belum ada data tabungan</td></tr>';
+  document.getElementById('bodyTabungan').innerHTML=rows;
+}
+function tambahTabungan(){
+  const nama=document.getElementById('tab-nama').value.trim();
+  const nom=+document.getElementById('tab-nom').value;
+  const jenis=document.getElementById('tab-jenis').value;
+  if(!nama||!nom){notif('⚠ Isi nama dan nominal!');return;}
+  
+  const idx=tabungan.findIndex(t=>t.nama.toLowerCase()===nama.toLowerCase());
+  if(idx>=0){
+    if(jenis==='setor'){
+      tabungan[idx].setor+=nom;
+    }else{
+      if(nom>tabungan[idx].setor-tabungan[idx].tarik){
+        notif('⚠ Saldo tidak cukup!');return;
+      }
+      tabungan[idx].tarik+=nom;
+    }
+  }else{
+    if(jenis==='tarik'){notif('⚠ Warga belum punya tabungan!');return;}
+    tabungan.push({nama,setor:nom,tarik:0});
+  }
+  save('tabungan');render();
+  ['tab-nama','tab-nom'].forEach(id=>document.getElementById(id).value='');
+  notif(jenis==='setor'?'✅ Setoran berhasil!':'✅ Penarikan berhasil!');
+}
+
+function renderIuran(){
+  const lunas=iuran.filter(i=>i.status==='lunas').length;
+  const belum=iuran.filter(i=>i.status==='belum').length;
+  const tot=iuran.filter(i=>i.status==='lunas').reduce((a,x)=>a+x.nom,0);
+  
+  document.getElementById('iurLunas').textContent=lunas;
+  document.getElementById('iurBelum').textContent=belum;
+  document.getElementById('iurNom').textContent=rp(tot);
+  
+  const rows=iuran.slice().reverse().map((x,i)=>{
+    const adminBtns=currentUser?`
+      <button class="btn btn-${x.status==='lunas'?'danger':'primary'} btn-sm" onclick="toggleIuran(${iuran.indexOf(x)})">${x.status==='lunas'?'Batal':'Lunas'}</button>
+      <button class="btn btn-danger btn-sm" onclick="hapusIuran(${iuran.indexOf(x)})">🗑</button>
+    `:'';
+    return`<tr>
+      <td>${iuran.length-i}</td>
+      <td>${x.nama}</td>
+      <td>${x.bulan}</td>
+      <td>${rp(x.nom)}</td>
+      <td><span class="badge ${x.status}">${x.status==='lunas'?'✅ Lunas':'⏳ Belum'}</span></td>
+      ${currentUser?`<td class="admin-only">${adminBtns}</td>`:''}
+    </tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Belum ada data iuran</td></tr>';
+  
+  document.getElementById('bodyIuran').innerHTML=rows;
+}
+function tambahIuran(){
+  const nama=document.getElementById('iur-nama').value.trim();
+  const bulan=document.getElementById('iur-bulan').value;
+  const nom=+document.getElementById('iur-nom').value||30000;
+  if(!nama||!bulan){notif('⚠ Isi nama dan bulan!');return;}
+  iuran.push({
+    nama,bulan,nom,
+    status:document.getElementById('iur-status').value
+  });
+  save('iuran');render();
+  document.getElementById('iur-nama').value='';
+  notif('✅ Iuran dicatat!');
+}
+function toggleIuran(i){
+  iuran[i].status=iuran[i].status==='lunas'?'belum':'lunas';
+  save('iuran');render();
+}
+function hapusIuran(i){
+  if(confirm('Hapus data iuran?')){
+    iuran.splice(i,1);save('iuran');render();notif('🗑 Dihapus');
+  }
+}
+
+function renderDonatur(){
+  const tot=donatur.reduce((a,d)=>a+d.nom,0);
+  document.getElementById('donTotal').textContent=rp(tot);
+  
+  const grid=document.getElementById('donaturGrid');
+  if(donatur.length===0){
+    grid.innerHTML='<p class="empty">Belum ada data donatur</p>';
+    return;
+  }
+  
+  const cards=donatur.map((d,i)=>{
+    const adminBtn=currentUser?`<button class="btn btn-danger btn-sm" onclick="hapusDonatur(${i})">🗑</button>`:'';
+    return`<div class="don-card">
+      <div class="don-ava">🤲</div>
+      <div style="flex:1">
+        <div class="don-name">${d.nama}</div>
+        <div class="don-nom">${rp(d.nom)} – ${d.ket}</div>
+        <div class="don-date">📅 ${d.tgl}</div>
+      </div>
+      ${adminBtn}
+    </div>`;
+  }).join('');
+  grid.innerHTML=cards;
+}
+function tambahDonatur(){
+  const nama=document.getElementById('don-nama').value.trim();
+  const nom=+document.getElementById('don-nom').value;
+  if(!nama||!nom){notif('⚠ Isi nama dan nominal!');return;}
+  donatur.unshift({
+    nama,
+    tgl:document.getElementById('don-tgl').value||today(),
+    nom,
+    ket:document.getElementById('don-ket').value
+  });
+  save('donatur');render();
+  ['don-nama','don-nom','don-ket'].forEach(id=>document.getElementById(id).value='');
+  notif('✅ Donatur disimpan!');
+}
+function hapusDonatur(i){
+  if(confirm('Hapus data donatur?')){
+    donatur.splice(i,1);save('donatur');render();notif('🗑 Dihapus');
+  }
+}
+
+// Initialize
+document.querySelectorAll('input[type=date]').forEach(el=>el.value=today());
+document.querySelectorAll('input[type=month]').forEach(el=>el.value=today().substring(0,7));
+
+// Enter key support for login
+document.getElementById('loginPass').addEventListener('keypress',e=>{
+  if(e.key==='Enter')doLogin();
+});
+
+render();
+</script>
+</body>
+</html>
